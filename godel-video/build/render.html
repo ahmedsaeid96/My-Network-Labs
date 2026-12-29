@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669}
+@font-face{font-family:Cairo;font-weight:900;src:url(fonts/cairo-arabic-900-normal.woff2);unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+0660-0669}
+@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Cairo;font-weight:900;src:url(fonts/cairo-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Ruqaa;font-weight:400;src:url(fonts/aref-ruqaa-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Ruqaa;font-weight:700;src:url(fonts/aref-ruqaa-arabic-700-normal.woff2);unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Amiri;src:url(fonts/amiri-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Amiri;src:url(fonts/amiri-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden}
+body{font-family:Cairo,sans-serif;color:#2b2118;background:#efe4cf}
+#stage{position:absolute;inset:0;overflow:hidden}
+.paper{position:absolute;inset:0;
+  background:
+   radial-gradient(ellipse at 20% 10%,rgba(255,255,255,.55),transparent 60%),
+   radial-gradient(ellipse at 85% 90%,rgba(120,80,30,.18),transparent 55%),
+   repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 2px,transparent 2px 5px),
+   #efe4cf}
+.night .paper{background:
+   radial-gradient(ellipse at 30% 0%,rgba(79,209,232,.18),transparent 60%),
+   radial-gradient(ellipse at 90% 100%,rgba(0,0,0,.4),transparent 60%),
+   repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 2px,transparent 2px 5px),
+   #0e1a2b}
+.night{color:#e8f4f8}
+#top{position:absolute;top:0;left:0;right:0;height:52px;display:flex;align-items:center;gap:14px;padding:0 26px;font-size:17px;font-weight:700;z-index:5}
+#top .ch{background:#2b2118;color:#efe4cf;padding:3px 14px;border-radius:4px}
+.night #top .ch{background:#4fd1e8;color:#0e1a2b}
+#top .sc{opacity:.65}
+#top .tc{margin-right:auto;font-family:monospace;opacity:.6;direction:ltr}
+#art{position:absolute;top:52px;left:0;right:0;height:478px;overflow:hidden}
+#artInner{position:absolute;inset:0;transform-origin:50% 50%}
+#tag{position:absolute;top:66px;left:24px;z-index:6;font-weight:900;font-size:20px;padding:6px 16px;border-radius:6px;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+#tag.metaphor{background:#f5c518;color:#2b2118}
+#tag.literal{background:#2f6fd6;color:#fff}
+#ost{position:absolute;left:50%;transform:translateX(-50%);bottom:205px;z-index:6;font-weight:900;font-size:34px;
+  background:#2b2118;color:#f7efe0;padding:4px 22px;border-radius:4px;white-space:nowrap;box-shadow:4px 4px 0 #b4442e}
+.night #ost{background:#4fd1e8;color:#0e1a2b;box-shadow:4px 4px 0 #f5c518}
+#bottom{position:absolute;left:0;right:0;bottom:0;height:190px;background:rgba(30,22,15,.92);color:#fff;padding:12px 40px 10px;z-index:7}
+#note{font-size:15px;color:#f5c518;opacity:.95;line-height:1.5;height:46px;overflow:hidden}
+#cap{font-size:31px;font-weight:700;line-height:1.55;margin-top:6px}
+#prog{position:absolute;bottom:0;right:0;height:5px;background:#b4442e;z-index:8}
+
+/* ── عناصر الكولاج ── */
+.card{position:absolute;background:#fbf6ea;border-radius:3px;box-shadow:3px 5px 0 rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);
+  padding:14px 20px;text-align:center;font-weight:700}
+.card .em{font-size:86px;line-height:1.15;display:block}
+.card .lb{font-size:24px}
+.night .card{background:#16263d;color:#e8f4f8;box-shadow:3px 5px 0 rgba(0,0,0,.45),0 0 0 1px rgba(79,209,232,.25)}
+.torn{clip-path:polygon(0 3%,6% 0,14% 2%,22% 0,31% 3%,40% 0,52% 2%,61% 0,70% 3%,80% 0,90% 2%,100% 0,98% 50%,100% 97%,90% 100%,80% 97%,68% 100%,57% 97%,46% 100%,34% 97%,22% 100%,11% 97%,0 100%,2% 50%)}
+.big{font-size:110px;font-weight:900;direction:ltr}
+.center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+.hand{font-family:Ruqaa,Amiri,serif}
+.stamp{display:inline-block;border:4px solid;border-radius:6px;padding:2px 14px;font-weight:900;transform:rotate(-6deg)}
+.lamp{width:54px;height:54px;border-radius:50%;border:4px solid #2b2118;margin:0 auto 6px}
+.lamp.on{background:#ffd54a;box-shadow:0 0 30px 10px rgba(255,213,74,.75)}
+.lamp.off{background:#555}
+.lamp.flick{background:#ffd54a;box-shadow:0 0 18px 4px rgba(255,213,74,.5)}
+
+/* ── ورقة غودل ── */
+#sheetWrap{position:absolute;left:0;top:0;width:1600px;height:1120px;transform-origin:0 0}
+#sheet{position:absolute;inset:30px;background:#fffdf7;box-shadow:0 10px 30px rgba(0,0,0,.25),0 0 0 1px rgba(0,0,0,.08);transform:rotate(-.6deg)}
+.blk{position:absolute;font-family:Ruqaa,Amiri,serif;color:#1d2a4a}
+.blk .ln{font-size:34px;line-height:1.45;position:relative;margin-bottom:6px}
+.blk .ln.ltr{direction:ltr;text-align:left;font-family:Amiri,serif}
+.blk h4{font-family:Cairo;font-size:20px;color:#b4442e;letter-spacing:0;margin-bottom:4px;font-weight:900}
+.pen{position:absolute;top:8px;font-size:40px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="paper"></div>
+  <div id="top"><span class="ch"></span><span class="sc"></span><span class="tc"></span></div>
+  <div id="art"><div id="artInner"></div></div>
+  <div id="tag" style="display:none"></div>
+  <div id="ost" style="display:none"></div>
+  <div id="bottom"><div id="note"></div><div id="cap"></div></div>
+  <div id="prog"></div>
+</div>
+<script>
+let TL=null;
+const $=id=>document.getElementById(id);
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const fmt=s=>{s=Math.max(0,s);return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")};
+function card(em,lb,x,y,rot=0,extra=""){return `<div class="card torn" style="left:${x}px;top:${y}px;transform:rotate(${rot}deg);${extra}"><span class="em">${em}</span><span class="lb">${lb}</span></div>`}
+const isArabic=s=>/[\u0600-\u06FF]/.test(s);
+
+/* ── الرسومات ── */
+function machine(id,p,t){
+  let st={complete:"on",consistent:"on",self:"on"};
+  if(id==="11"){st.complete=(Math.floor(t*6)%3===0)?"off":"flick"}
+  if(id==="15"){st={complete:"flick",consistent:"flick",self:"flick"}}
+  const lamp=(k,l)=>`<div style="display:inline-block;width:150px;text-align:center"><div class="lamp ${st[k]}"></div><div style="font-weight:900;font-size:24px">${l}</div></div>`;
+  const flow=((t*60)%140);
+  return `<div class="center">
+   <div style="position:relative;width:620px;height:330px;background:#c9b48f;border:6px solid #2b2118;border-radius:10px;box-shadow:8px 8px 0 rgba(0,0,0,.2)">
+     <div style="position:absolute;top:-62px;right:240px;width:140px;height:62px;background:#a68b5b;border:5px solid #2b2118;border-bottom:none;text-align:center;font-weight:900;font-size:20px;padding-top:12px">بديهيات ⬇</div>
+     <div style="position:absolute;bottom:-56px;right:240px;width:140px;height:56px;background:#a68b5b;border:5px solid #2b2118;border-top:none;text-align:center;font-weight:900;font-size:20px;padding-top:8px">⬇ نظريات</div>
+     <div style="position:absolute;top:40px;left:0;right:0;text-align:center">${lamp("complete","كامل")}${lamp("consistent","متسق")}${lamp("self","يثبت نفسه")}</div>
+     <div style="position:absolute;bottom:34px;left:40px;right:40px;height:34px;background:repeating-linear-gradient(90deg,#2b2118 0 18px,transparent 18px 36px);background-position:${flow}px 0;opacity:.35;border-radius:4px"></div>
+     <div style="position:absolute;top:12px;left:16px;font-size:44px">⚙️</div><div style="position:absolute;top:12px;right:16px;font-size:44px;transform:rotate(${t*90}deg)">⚙️</div>
+   </div></div>`;
+}
+function sheetFocus(step){
+  return {0:[60,30,1480,130],1:[800,150,780,400],2:[60,150,720,400],3:[800,560,780,300],4:[60,560,720,300],5:[60,820,1480,230],6:[0,0,1600,1120]}[step];
+}
+const BLOCKS={0:[60,40,1480],1:[810,160,750],2:[80,160,690],3:[810,570,750],4:[80,570,690],5:[80,830,1440]};
+function sheet(step,p,t,full){
+  const steps=TL.steps;
+  let html="";
+  for(let k=0;k<=5;k++){
+    const st=steps[k]; if(!st) continue;
+    const [x,y,w]=BLOCKS[k];
+    let lines="";
+    const n=st.write.length;
+    st.write.forEach((ln,i)=>{
+      let vis;
+      if(full||k<step) vis=1;
+      else if(k>step) vis=0;
+      else { const a=0.08+0.8*i/n, b=0.08+0.8*(i+1)/n-0.04; vis=clamp((p-a)/(b-a)); }
+      if(vis<=0) return;
+      const ltr=!isArabic(ln);
+      const clip=ltr?`inset(0 ${100-vis*100}% 0 0)`:`inset(0 0 0 ${100-vis*100}%)`;
+      let col="";
+      if(ln.includes("✗")) col="color:#b4442e;";
+      if(ln.includes("✓")) col="color:#1f8a4c;";
+      const big=(k===0)?"font-size:64px;font-weight:700;text-align:center;":(k===2?"font-size:40px;":"");
+      const pen=(vis>0&&vis<1)?`<span class="pen" style="${ltr?`left:${vis*100}%`:`right:${vis*100}%`}">✍️</span>`:"";
+      lines+=`<div class="ln ${ltr?"ltr":""}" style="${col}${big}"><span style="display:inline-block;clip-path:${clip}">${ln}</span>${pen}</div>`;
+    });
+    if(!lines) continue;
+    const h=(k===0)?"":`<h4>${["","① الأربع كلمات","② ترقيم غودل","③ جملة ج","④ الاحتمالين","⑤ الملخص"][k]}</h4>`;
+    const arrow=(k===3)?`<div style="position:absolute;left:-10px;top:40px;font-size:70px;color:#b4442e">↺</div>`:"";
+    html+=`<div class="blk" style="left:${x}px;top:${y}px;width:${w}px">${h}${lines}${arrow}</div>`;
+  }
+  // الكاميرا
+  const [fx,fy,fw,fh]=sheetFocus(full?6:step);
+  const AW=1280,AH=478;
+  const s=Math.min((AW-60)/fw,(AH-30)/fh)*(full?1:(1+0.04*p));
+  const ox=full?0:30, oy=full?0:30; // البلوكات جوه #sheet اللي متزحزح 30px
+  const tx=AW/2-(fx+ox+fw/2)*s, ty=AH/2-(fy+oy+fh/2)*s;
+  return `<div id="sheetWrap" style="transform:translate(${tx}px,${ty}px) scale(${s})"><div id="sheet">${html}</div></div>`;
+}
+const ART={
+ map:(s,p)=>`<div class="center"><div style="position:relative">${card("🗺️","أوروبا · 1930",-20,-110,-3,"position:relative")}<div style="position:absolute;top:${-240+ease(clamp(p*3))*170}px;left:120px;font-size:80px">📍</div></div><div class="big" style="font-size:64px">Königsberg</div></div>`,
+ table:(s,p)=>card("🪑","",120,120,-4)+card("🪑","",900,110,5)+`<div class="center"><div style="width:480px;height:220px;border-radius:50%;background:#8a6a43;box-shadow:0 12px 0 #5c4429"></div></div>`+card("👓","غودل · 24 سنة",520,40,2,"box-shadow:0 0 40px 12px rgba(255,220,120,.6)"),
+ quote:(s,p)=>`<div class="center"><div class="card hand" style="position:relative;background:#f4e3a1;font-size:46px;padding:40px 50px;transform:rotate(-2deg);max-width:1000px">«عبارة صحيحة… بس مستحيل تتثبت»</div></div>`,
+ hilbert:(s,p)=>card("🎙️","هيلبرت · 8 سبتمبر",160,90,-3)+card("🪦","غوتنغن",900,110,4)+`<div class="center"><div class="hand" style="font-size:58px;font-weight:700">«لازم نعرف… وهنعرف»</div><div style="font-family:Amiri;font-size:30px;direction:ltr;opacity:.7">Wir müssen wissen – wir werden wissen</div></div>`,
+ title:(s,p)=>`<div class="center"><div style="font-size:110px;font-weight:900;letter-spacing:-2px;transform:scale(${.9+.1*ease(p)})">مبرهنة غودل</div><div style="font-size:30px;opacity:.75">الحقيقة أكبر من البرهان</div></div>`,
+ timeline:(s,p)=>{let h=`<div style="position:absolute;top:240px;left:100px;right:100px;height:6px;background:#2b2118"></div>`;[["1900","هيلبرت: 23 مسألة"],["1901","مفارقة راسل ⚠️"],["1910","برينكيبيا"],["1930","كونيغسبرغ"]].forEach((e,i)=>{const x=1080-i*300;const v=clamp(p*4-i*.6);h+=`<div style="position:absolute;top:${170}px;left:${x-60}px;opacity:${v};text-align:center;width:180px"><div style="font-size:30px;font-weight:900;direction:ltr">${e[0]}</div><div style="width:22px;height:22px;border-radius:50%;background:#b4442e;margin:8px auto"></div><div class="card" style="position:relative;font-size:20px;padding:6px 10px">${e[1]}</div></div>`});return h},
+ machine:(s,p,t)=>machine(s.id,p,t),
+ vienna:(s,p)=>card("☕","مقهى فييني",140,80,-4)+card("🧑‍🤝‍🧑","حلقة فيينا",520,60,2)+card("👓","آخر صف",900,110,5,"box-shadow:0 0 40px 10px rgba(255,220,120,.5)"),
+ portrait:(s,p)=>card("👶","برنو · 1906",150,90,-3)+card("❓❓❓","«سيد ليه»",520,60,2)+card("🩺","قلقان على صحته",880,100,4),
+ diploma:(s,p)=>card("🎓","دكتوراه · 1929",240,70,-3)+card("💡","المنطق الأساسي كامل",700,90,3),
+ question:(s,p)=>`<div class="center"><div style="font-size:${150+60*ease(p)}px;font-weight:900;color:#b4442e">؟</div></div>`,
+ tags:(s,p)=>`<div class="center" style="flex-direction:row;gap:80px"><div style="background:#f5c518;padding:30px 50px;border-radius:12px;font-size:56px;font-weight:900;box-shadow:6px 6px 0 rgba(0,0,0,.25)">🟨 تشبيه</div><div style="background:#2f6fd6;color:#fff;padding:30px 50px;border-radius:12px;font-size:56px;font-weight:900;box-shadow:6px 6px 0 rgba(0,0,0,.25)">🟦 حرفياً</div></div>`,
+ sheet:(s,p,t)=>sheet(s.sheet,p,t,s.sheet===6),
+ relation:(s,p)=>`<div class="center"><div class="card" style="position:relative;font-size:46px;padding:20px 40px">٧ عدد أولي</div><div style="font-size:40px">⇕ نفس النوع ⇕</div><div class="card" style="position:relative;font-size:46px;padding:20px 40px;opacity:${clamp(p*3-.6)}">الرقم «ب» برهان للعبارة رقم «ع»</div></div>`,
+ theorem1:(s,p)=>`<div class="center"><div style="display:flex;gap:24px">${[["①","متسق"],["②","بديهياته محددة"],["③","فيه الحساب"]].map((c,i)=>`<div class="card" style="position:relative;font-size:36px;opacity:${clamp(p*5-i)}">${c[0]}<br>${c[1]}</div>`).join("")}</div><div style="font-size:44px;opacity:${clamp(p*3-1.6)}">⬇</div><div class="card" style="position:relative;font-size:40px;background:#2b2118;color:#fff;opacity:${clamp(p*3-1.8)}">فيه عبارة لا بتتثبت ولا عكسها بيتثبت</div></div>`,
+ dolls:(s,p)=>{let h='<div class="center" style="flex-direction:row;gap:0;align-items:flex-end">';const sz=[60,90,130,180,240];const z=1+.5*p;sz.forEach((w,i)=>{h+=`<div style="width:${w*z*.8}px;height:${w*z}px;background:${["#b4442e","#d4803a","#e0b04a","#6b8f4e","#2f6fd6"][i]};border-radius:45% 45% 38% 38%;margin:0 6px;border:4px solid #2b2118;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:${12+i*3}px;text-align:center">مين يضمني؟</div>`});return h+"</div>"},
+ myths:(s,p)=>{const m=["الرياضيات غلط","كل حاجة نسبية","حقايق محدش هيعرفها","بتنطبق على أي نظام"];let h='<div class="center" style="flex-direction:row;flex-wrap:wrap;gap:22px;padding:0 60px">';m.forEach((x,i)=>{const cut=clamp(p*6-i*1.1);h+=`<div class="card" style="position:relative;font-size:30px;width:250px">خرافة: ${x}<div style="position:absolute;top:50%;right:6%;height:7px;background:#b4442e;width:${cut*88}%"></div></div>`});if(p>.72)h+=`<div style="width:100%;text-align:center;font-size:30px;font-weight:900;margin-top:10px">⭕ الصحيح  ⊃  🔵 المُثبَت  ·  ج في النص</div>`;return h+"</div>"},
+ scale:(s,p)=>{const r=Math.sin(p*9)*8*(1-p);return `<div class="center"><div style="transform:rotate(${r}deg);display:flex;gap:220px;font-size:90px"><span>🧠</span><span>💻</span></div><div style="width:520px;height:10px;background:#2b2118;transform:rotate(${r}deg);margin-top:-20px"></div><div style="width:10px;height:120px;background:#2b2118"></div></div>`},
+ letters:(s,p)=>card("✉️","فون نويمان ← غودل",200+500*ease(p),110,-4)+card("🧠","فون نويمان",120,60,3)+card("📄","غودل سبقه",960,90,-2),
+ tape:(s,p,t)=>{let h='<div class="center"><div style="display:flex;direction:ltr;border:4px solid #2b2118">';for(let i=0;i<14;i++)h+=`<div style="width:62px;height:62px;border-left:2px solid #2b2118;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;background:${i===Math.floor(t*2)%14?"#f5c518":"#fbf6ea"}">${(i*7+Math.floor(t*2))%3===0?1:0}</div>`;return h+`</div><div style="font-size:70px">🖥️</div><div style="font-size:34px;font-weight:900">هيقف؟ ولا هيفضل شغال للأبد؟</div></div>`},
+ walk:(s,p)=>card("🚶","غودل",320+200*p,120,-2)+card("🚶","أينشتاين",560+200*p,110,3)+card("🏛️","معهد الدراسات المتقدمة",880,60,4),
+ constitution:(s,p)=>card("📜","الدستور الأمريكي",300,70,-2)+`<div style="position:absolute;top:${120+80*Math.sin(p*6)}px;left:${360+220*p}px;font-size:120px">🔍</div>`+card("⚠️","ثغرة؟",880,120,5),
+ plate:(s,p)=>`<div class="center" style="filter:brightness(${1-.45*p})"><div style="font-size:140px">🍽️</div><div style="font-size:60px">🕯️</div></div>`,
+ fade:(s,p)=>`<div style="position:absolute;inset:0;background:#000;opacity:${p<.6?.9:.9-(p-.6)*1.5}"></div><div class="center"><div style="width:${10+300*clamp((p-.55)*2)}px;height:${10+300*clamp((p-.55)*2)}px;border-radius:50%;background:radial-gradient(#fff,rgba(255,255,255,0))"></div></div>`,
+ beaver:(s,p,t)=>card("🦫","حالتين",120,100,-3)+card("🦫","تلات حالات",480,70,2)+card("🦫","خمس حالات",840,100,4)+`<div style="position:absolute;bottom:30px;left:0;right:0;text-align:center;font-size:44px;font-weight:900;direction:ltr">steps: ${Math.floor(Math.pow(10,1+6*p)).toLocaleString("en")}</div>`,
+ bigNumber:(s,p)=>{const n="47,176,870";const k=Math.ceil(n.length*clamp(p*1.6));return `<div class="center" style="justify-content:flex-start;padding-top:40px"><div style="font-size:30px">BB(5) · عدد الخطوات</div><div class="big" style="font-size:150px">${n.slice(0,k)}</div></div>`},
+ hydra:(s,p,t)=>{let pts=[];let x=27;for(let i=0;i<60;i++){pts.push(x);x=x%2?3*x+1:x/2;}const mx=Math.max(...pts);let pl=pts.map((v,i)=>`${60+i*19},${440-v/mx*300}`).join(" ");const k=Math.ceil(60*clamp(p*1.3));return `<svg width="1280" height="478" style="position:absolute;inset:0"><polyline points="${pl.split(" ").slice(0,k).join(" ")}" fill="none" stroke="#4fd1e8" stroke-width="5"/></svg><div style="position:absolute;top:30px;right:80px;font-size:120px">🐉</div><div style="position:absolute;top:170px;right:60px;font-size:34px;font-weight:900">أنتيهيدرا</div>`},
+ countdown:(s,p)=>{const v=[["7,910","2016"],["748","2016"],["745","2023"],["643","2024"]];return `<div class="center" style="flex-direction:row;gap:40px;direction:ltr">${v.map((e,i)=>`<div style="opacity:${clamp(p*5-i)};text-align:center"><div style="font-size:${i===3?96:54}px;font-weight:900;${i===3?"color:#f5c518;text-shadow:0 0 30px rgba(245,197,24,.7)":""}">${e[0]}</div><div style="font-size:24px">${e[1]}</div></div>${i<3?`<div style="font-size:40px;opacity:${clamp(p*5-i)}">→</div>`:""}`).join("")}</div>`},
+ lean:(s,p)=>`<div class="center"><div style="background:#0b1220;border:2px solid #4fd1e8;border-radius:8px;width:760px;padding:20px 26px;font-family:monospace;font-size:24px;color:#cfe;direction:ltr;text-align:left">theorem add_zero (n : ℕ) : n + 0 = n := by<br>&nbsp;&nbsp;simp<br><span style="color:#4ade80">✔ checked by kernel</span><br><span style="color:#f5c518;opacity:${clamp(p*2-.8)}">-- but who checks the checker?</span></div><div style="font-size:60px;opacity:${clamp(p*2-.8)}">🪆 مين يضمني؟</div></div>`,
+ chain:(s,p)=>{const c=[["🌐","الموقع"],["🏢","Intermediate CA"],["🏛️","Root CA"],["🪆","مين يضمني؟"]];return `<div class="center" style="flex-direction:column-reverse;gap:6px">${c.map((e,i)=>`<div class="card" style="position:relative;font-size:28px;padding:8px 30px;opacity:${clamp(p*5-i)}">${e[0]} ${e[1]}</div>`).join('<div style="font-size:26px">⬆</div>')}</div>`},
+ lock:(s,p)=>`<div class="center"><div style="font-size:150px">🔒</div><div style="font-family:monospace;font-size:22px;direction:ltr;white-space:nowrap;transform:translateX(${-300*p}px)">⊢ φ₁ → φ₂ → φ₃ → φ₄ → φ₅ → … → φ₁₀₀₀₀₀₀₀₀₀ → …</div></div>`,
+ chair:(s,p)=>`<div class="center"><div style="font-size:${150-50*p}px">🪑</div><div class="card hand" style="position:relative;font-size:26px;margin-bottom:120px">ورقة غودل</div></div>`+Array.from({length:40},(_,i)=>`<div style="position:absolute;left:${(i*137)%1240}px;top:${(i*71)%460}px;font-size:${14+i%4*6}px;opacity:${.15+.5*p};direction:ltr">${(i*2654435761%9973)}</div>`).join(""),
+ logo:(s,p)=>`<div class="center"><div style="font-size:120px;font-weight:900;transform:scale(${.9+.1*ease(p)})">نواة</div><div style="font-size:28px;opacity:.7">بحث وتعليق: أحمد</div></div>`,
+};
+
+function render(t){
+  const S=TL.scenes;
+  let s=S[S.length-1];
+  for(const x of S){if(t>=x.start&&t<x.start+x.dur){s=x;break}}
+  const lt=t-s.start, p=clamp(lt/s.dur);
+  document.body.className=(s.ch>=5&&s.kind!=="sheet")?"night":"";
+  $("top").querySelector(".ch").textContent=`الفصل ${s.ch} · ${s.chName}`;
+  $("top").querySelector(".sc").textContent=`مشهد ${s.id}${s.kind==="sheet"?" · ✍️ ورقة وقلم":""}`;
+  $("top").querySelector(".tc").textContent=`${fmt(t)} / ${fmt(TL.total)}`;
+  const fn=ART[s.art]||(()=>"");
+  const ai=$("artInner");
+  ai.innerHTML=fn(s,p,t);
+  ai.style.transform=s.kind==="sheet"?"none":`scale(${1+0.05*p})`;
+  const tag=$("tag");
+  if(s.tag){tag.style.display="block";tag.className=s.tag;tag.textContent=s.tag==="metaphor"?"🟨 تشبيه":"🟦 حرفياً"}else tag.style.display="none";
+  const ost=$("ost");
+  if(s.ost&&p>0.08&&s.kind!=="sheet"){ost.style.display="block";ost.textContent=s.ost;ost.style.opacity=clamp((p-.08)*8)}else ost.style.display="none";
+  $("note").textContent=(s.kind==="sheet"?"✍️ إنت بتكتب: ":"🎬 اللقطة: ")+s.visual;
+  let cap="";
+  for(const g of s.segs){if(lt>=g.a-0.4&&lt<g.b+0.3){cap=g.text}}
+  $("cap").textContent=cap;
+  $("prog").style.width=(100*t/TL.total)+"%";
+}
+window.setup=async(tl)=>{TL=tl;await document.fonts.load("700 30px Cairo");await document.fonts.load("40px Ruqaa");await document.fonts.load("900 30px Cairo");await document.fonts.load("30px Amiri");await document.fonts.ready;};
+window.render=render;
+</script>
+</body>
+</html>
