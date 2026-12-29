@@ -14,3 +14,10 @@ ffmpeg -framerate 15 -i /tmp/w/fp/%06d.jpg -c:v libx264 -pix_fmt yuv420p ../outp
 ```
 
 الخطوط في `fonts/` (Cairo وAref Ruqaa وAmiri) من Google Fonts برخصة OFL.
+
+## النسخة النهائية: فصحى مُشكَّلة بصوت مولَّد (بدون تصوير)
+المصدر `scenes_fusha.py` (55 مشهدًا، فكرة «المطبعة والمرآة").
+```bash
+python3 make_script_fusha.py   # ← ../godel-script-fusha.md و ../godel-vo-fusha.txt
+```
+`scenes.py` (العامية بالورقة والقلم) أصبح مرجعًا قديمًا.
